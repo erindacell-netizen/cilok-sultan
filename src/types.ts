@@ -4,6 +4,12 @@ export type CilokItem = {
   sisa: string;
 };
 
+// export type QrItem = {
+//   total: string;
+// };
+
+export type QrItem = number;
+
 export type GelasData = {
   // ES
   jumlahEs: number;

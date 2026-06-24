@@ -1,14 +1,17 @@
 import { useMemo } from "react";
 
-import type { CilokItem, GelasData } from "../types";
+import type { QrItem, CilokItem, GelasData } from "../types";
 
 type Props = {
+  qr: QrItem[];
   cilok: CilokItem[];
   gelas: GelasData;
 };
 
-export default function Struk({ cilok, gelas }: Props) {
+export default function Struk({ cilok, gelas, qr }: Props) {
   const sekarang = useMemo(() => new Date(), []);
+
+  // console.log("halaman struck", qr);
 
   const tanggal = sekarang.toLocaleDateString("id-ID", {
     weekday: "long",
@@ -21,6 +24,10 @@ export default function Struk({ cilok, gelas }: Props) {
     hour: "2-digit",
     minute: "2-digit",
   });
+
+  // ================= QR =================
+
+  const totalQr = qr.reduce((total, item) => total + Number(item), 0);
 
   // ================= CILOK =================
 
@@ -44,6 +51,12 @@ STRUK PENJUALAN
 
 Tanggal : ${tanggal}
 Jam     : ${jam}
+
+=========================
+QR
+=========================
+
+Total QR : Rp ${totalQr.toLocaleString("id-ID")}
 
 =========================
 CILOK
@@ -119,6 +132,28 @@ Uang Teh   : Rp ${gelas.uangTeh.toLocaleString("id-ID")}
           <span>Jam</span>
 
           <span>{jam}</span>
+        </div>
+      </div>
+
+      {/* QR */}
+
+      <h2 className="mb-2 text-lg font-bold">QR</h2>
+      <div className="space-y-1 text-sm mb-5">
+        <div className="flex">
+          {qr.map((item, index) => (
+            <div key={index} className="flex justify-between p-1">
+              {/* <span>QR {index + 1}</span> */}
+
+              {/* <span>Rp {item.toLocaleString("id-ID")}</span> */}
+              <span>{item.toLocaleString("id-ID")},</span>
+            </div>
+          ))}
+        </div>
+
+        <div className="flex justify-between border-t pt-2 font-bold">
+          <span>Total QR</span>
+
+          <span>Rp {totalQr.toLocaleString("id-ID")}</span>
         </div>
       </div>
 

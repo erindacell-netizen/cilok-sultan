@@ -4,15 +4,31 @@ import type { CilokItem } from "../types";
 type Props = {
   kirimData: (data: CilokItem[]) => void;
 };
+const defaultItems: CilokItem[] = [
+  { nama: "Telur", jml: "", sisa: "" },
+  { nama: "Jamur", jml: "", sisa: "" },
+  { nama: "Keju", jml: "", sisa: "" },
+  { nama: "Tahu", jml: "", sisa: "" },
+  { nama: "Pang", jml: "", sisa: "" },
+];
 
 export default function FormCilok({ kirimData }: Props) {
-  const [items, setItems] = useState<CilokItem[]>([
-    { nama: "Telur", jml: "", sisa: "" },
-    { nama: "Jamur", jml: "", sisa: "" },
-    { nama: "Keju", jml: "", sisa: "" },
-    { nama: "Tahu", jml: "", sisa: "" },
-    { nama: "Pang", jml: "", sisa: "" },
-  ]);
+  const [items, setItems] = useState<CilokItem[]>(() => {
+    try {
+      const saved = localStorage.getItem("cilokData");
+
+      if (!saved) return defaultItems;
+
+      const parsed = JSON.parse(saved);
+
+      return defaultItems.map((item, index) => ({
+        ...item,
+        ...(parsed[index] || {}),
+      }));
+    } catch {
+      return defaultItems;
+    }
+  });
 
   const handleChange = (
     index: number,
@@ -30,7 +46,6 @@ export default function FormCilok({ kirimData }: Props) {
     setItems(newItems);
   };
 
-  // const totalJml = items.reduce((a, b) => a + b.jml, 0);
   const totalJml = items.reduce((a, b) => a + Number(b.jml || 0), 0);
 
   const totalSisa = items.reduce((a, b) => a + Number(b.sisa || 0), 0);
@@ -39,10 +54,11 @@ export default function FormCilok({ kirimData }: Props) {
     (a, b) => a + (Number(b.jml || 0) - Number(b.sisa || 0)),
     0,
   );
-  // const totalSisa = items.reduce((a, b) => a + b.sisa, 0);
-  // const totalLaku = items.reduce((a, b) => a + (b.jml - b.sisa), 0);
 
+  // simpan ke localStorage setiap data berubah
   useEffect(() => {
+    localStorage.setItem("cilokData", JSON.stringify(items));
+
     kirimData(items);
   }, [items, kirimData]);
 
