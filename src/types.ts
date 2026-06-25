@@ -1,7 +1,14 @@
+// export type CilokItem = {
+//   nama: string;
+//   jml: string;
+//   sisa: string;
+// };
+
 export type CilokItem = {
   nama: string;
-  jml: string;
-  sisa: string;
+  jumlah: number;
+  sisa: number;
+  laku: number;
 };
 
 // export type QrItem = {

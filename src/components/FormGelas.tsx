@@ -125,11 +125,11 @@ export default function FormGelas({ kirimData }: Props) {
     kirimData,
   ]);
 
-  const resetForm = () => {
-    localStorage.removeItem(STORAGE_KEY);
+  // const resetForm = () => {
+  //   localStorage.removeItem(STORAGE_KEY);
 
-    setForm(initialForm);
-  };
+  //   setForm(initialForm);
+  // };
 
   const fields = [
     {
@@ -154,7 +154,7 @@ export default function FormGelas({ kirimData }: Props) {
     <div className="max-w-md p-5 bg-white rounded-xl shadow-md space-y-6">
       {/* ES */}
 
-      <div>
+      <div className="border border-amber-500 p-2">
         <h2 className="text-xl font-bold mb-4">ES</h2>
 
         <div className="grid grid-cols-2 gap-4">
@@ -196,8 +196,8 @@ export default function FormGelas({ kirimData }: Props) {
 
       {/* GLASS */}
 
-      <div>
-        <h2 className="text-xl font-bold mb-4">GLASS</h2>
+      <div className="border border-amber-500 p-2">
+        <h2 className="text-xl font-bold mb-4 ">GLASS</h2>
 
         <div className="grid grid-cols-2 gap-4">
           {fields.map((item) => (
@@ -214,7 +214,7 @@ export default function FormGelas({ kirimData }: Props) {
           ))}
         </div>
 
-        <div className="space-y-3 mt-4">
+        <div className=" mt-4 border border-amber-300 grid grid-cols-2">
           <Box title="Laku" value={laku} />
 
           <Box
@@ -235,12 +235,12 @@ export default function FormGelas({ kirimData }: Props) {
           />
         </div>
 
-        <button
+        {/* <button
           onClick={resetForm}
           className="w-full mt-4 bg-red-500 text-white p-2 rounded-lg"
         >
           Reset
-        </button>
+        </button> */}
       </div>
     </div>
   );

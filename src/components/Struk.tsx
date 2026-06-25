@@ -31,18 +31,22 @@ export default function Struk({ cilok, gelas, qr }: Props) {
 
   // ================= CILOK =================
 
-  const totalJml = cilok.reduce((t, i) => t + Number(i.jml), 0);
+  const totalJml = cilok.reduce((t, i) => t + Number(i.jumlah), 0);
 
   const totalSisa = cilok.reduce((t, i) => t + Number(i.sisa), 0);
 
   const totalLaku = cilok.reduce(
-    (t, i) => t + (Number(i.jml) - Number(i.sisa)),
+    (t, i) => t + (Number(i.jumlah) - Number(i.sisa)),
     0,
   );
 
   // ================= ES =================
 
   const totalEs = gelas.jumlahEs * gelas.hargaEs;
+
+  // ================= JUMLAH UANG =================
+
+  // const jumlahUang = totalQr + Number(uang || 0) - (totalLaku + gelas.uangTeh);
 
   // ================= SHARE =================
 
@@ -64,9 +68,9 @@ CILOK
 
 ${cilok
   .map((item) => {
-    const laku = Number(item.jml) - Number(item.sisa);
+    const laku = Number(item.jumlah) - Number(item.sisa);
 
-    return `${item.nama} : ${item.jml} / ${item.sisa} / ${laku}`;
+    return `${item.nama} : ${item.jumlah} / ${item.sisa} / ${laku}`;
   })
   .join("\n")}
 
@@ -94,6 +98,7 @@ Total      : Rp ${gelas.total.toLocaleString("id-ID")}
 Es         : Rp ${totalEs.toLocaleString("id-ID")}
 
 Uang Teh   : Rp ${gelas.uangTeh.toLocaleString("id-ID")}
+
 `;
 
   const handleShare = async () => {
@@ -163,14 +168,14 @@ Uang Teh   : Rp ${gelas.uangTeh.toLocaleString("id-ID")}
 
       <div className="space-y-1 text-sm">
         {cilok.map((item, index) => {
-          const laku = Number(item.jml) - Number(item.sisa);
+          const laku = Number(item.jumlah) - Number(item.sisa);
 
           return (
             <div key={index} className="flex justify-between">
               <span>{item.nama}</span>
 
               <span>
-                {item.jml} / {item.sisa} / {laku}
+                {item.jumlah} / {item.sisa} / {laku}
               </span>
             </div>
           );
