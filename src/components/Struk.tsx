@@ -6,12 +6,11 @@ type Props = {
   qr: QrItem[];
   cilok: CilokItem[];
   gelas: GelasData;
+  uang: number;
 };
 
-export default function Struk({ cilok, gelas, qr }: Props) {
+export default function Struk({ cilok, gelas, qr, uang }: Props) {
   const sekarang = useMemo(() => new Date(), []);
-
-  // console.log("halaman struck", qr);
 
   const tanggal = sekarang.toLocaleDateString("id-ID", {
     weekday: "long",
@@ -44,9 +43,19 @@ export default function Struk({ cilok, gelas, qr }: Props) {
 
   const totalEs = gelas.jumlahEs * gelas.hargaEs;
 
-  // ================= JUMLAH UANG =================
+  // ================= UANG =================
+  // console.log(totalLaku * 1000); // total uang cilok
+  // console.log(gelas.uangTeh); // total uang teh
+  // console.log(uang); // uang yang di pegang
+  // console.log(totalQr * 1000); // uang QR
 
-  // const jumlahUang = totalQr + Number(uang || 0) - (totalLaku + gelas.uangTeh);
+  const uangCilok = totalLaku * 1000;
+  const uangTeh = gelas.uangTeh;
+  const uangDipegang = uang;
+  const uangQr = totalQr * 1000;
+
+  const uangSisa = uangDipegang + uangQr - (uangTeh + uangCilok);
+  // console.log("data struck", uangSisa);
 
   // ================= SHARE =================
 
@@ -98,6 +107,8 @@ Total      : Rp ${gelas.total.toLocaleString("id-ID")}
 Es         : Rp ${totalEs.toLocaleString("id-ID")}
 
 Uang Teh   : Rp ${gelas.uangTeh.toLocaleString("id-ID")}
+Uang       : Rp ${uangDipegang}
+Uang Sisa      : Rp ${uangSisa}
 
 `;
 
@@ -121,7 +132,7 @@ Uang Teh   : Rp ${gelas.uangTeh.toLocaleString("id-ID")}
   };
 
   return (
-    <div className="w-[420px] rounded-lg border bg-white p-5 shadow">
+    <div className="w-105 rounded-lg border bg-white p-5 shadow">
       {/* HEADER */}
 
       <h1 className="text-center text-2xl font-bold">STRUK PENJUALAN</h1>
@@ -261,6 +272,16 @@ Uang Teh   : Rp ${gelas.uangTeh.toLocaleString("id-ID")}
           <span>Uang Teh</span>
 
           <span>Rp {gelas.uangTeh.toLocaleString("id-ID")}</span>
+        </div>
+
+        {/* Uang */}
+        <div>
+          <h1>Uang = {uang.toLocaleString("id-ID")}</h1>
+
+          {/* 
+          uang sisa = uang - (uang cilok + uang teh)
+          */}
+          <h1>Uang Sisa = {uangSisa.toLocaleString("id-ID")}</h1>
         </div>
       </div>
 

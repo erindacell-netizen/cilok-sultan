@@ -6,11 +6,12 @@ import Struk from "./components/Struk";
 
 import FormQr from "./components/FormQr";
 import type { QrItem, CilokItem, GelasData } from "./types";
+import FormUang from "./components/FormUang";
 
 function App() {
+  const [uang, setUang] = useState<number>(0);
   const [cilok, setCilok] = useState<CilokItem[]>([]);
   const [qr, setQr] = useState<QrItem[]>([]);
-
   const [gelas, setGelas] = useState<GelasData>({
     jumlahEs: 0,
     hargaEs: 8000,
@@ -32,28 +33,20 @@ function App() {
     uangTeh: 0,
   });
 
+  // const dataqr = localStorage.getItem("dataQr");
+  // console.log(dataqr);
+
   return (
     <>
       <div className="flex justify-center p-5">
-        <Struk cilok={cilok} gelas={gelas} qr={qr} />
+        <Struk cilok={cilok} gelas={gelas} qr={qr} uang={uang} />
       </div>
 
-      {/* jumlah uang */}
-      {/* <div className="p-5">
-        <h1 className="font-bold mb-2">Jumlah Uang</h1>
+      <div className="p-5 border border-blue-700">
+        <FormUang kirimData={setUang} />
 
-        <input
-          type="number"
-          value={uang}
-          onChange={(e) => setUang(e.target.value)}
-          placeholder="Masukkan jumlah uang"
-          className="w-full max-w-xs border p-2 rounded"
-        />
-
-        <p className="mt-2">
-          Uang: Rp {Number(uang || 0).toLocaleString("id-ID")}
-        </p>
-      </div> */}
+        <div className="mt-4">Total Uang: {uang.toLocaleString("id-ID")}</div>
+      </div>
 
       <FormQr kirimData={setQr} />
 
